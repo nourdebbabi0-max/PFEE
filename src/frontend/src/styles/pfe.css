@@ -1,0 +1,457 @@
+/* Module PFE — résultats ML (API churn) dans l'app TT */
+
+.pfe-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.pfe-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), transparent 42%),
+    linear-gradient(225deg, rgba(13, 148, 136, 0.08), transparent 40%);
+  pointer-events: none;
+}
+
+.pfe-hero .pfe-hero-eyebrow,
+.pfe-hero .pfe-hero-title,
+.pfe-hero .pfe-hero-lead {
+  position: relative;
+  z-index: 1;
+}
+
+.pfe-hero-eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary);
+  opacity: 0.95;
+}
+
+.pfe-hero-title {
+  margin: 0 0 10px;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.pfe-hero-lead {
+  margin: 0;
+  max-width: 62rem;
+}
+
+.pfe-section-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 4px 0 2px;
+}
+
+.pfe-chart-caption {
+  margin: -4px 0 14px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.45;
+  opacity: 0.92;
+}
+
+.pfe-kpi-sub {
+  margin-top: 6px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.pfe-kpi--accent {
+  border-color: rgba(99, 102, 241, 0.35);
+  box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.12);
+}
+
+.pfe-chart-card--wide {
+  width: 100%;
+  min-height: 0;
+}
+
+.pfe-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.pfe-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.pfe-kpi {
+  background: linear-gradient(165deg, rgba(24, 34, 66, 0.95) 0%, rgba(18, 25, 51, 0.88) 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+
+.pfe-kpi .label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.pfe-kpi .value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.pfe-charts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 960px) {
+  .pfe-charts-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pfe-chart-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  min-height: 280px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pfe-chart-card:hover {
+  border-color: rgba(99, 102, 241, 0.22);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.pfe-chart-card h3 {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.pfe-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.pfe-filters label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.pfe-filters select {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.pfe-table-wrap {
+  overflow-x: auto;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+
+.pfe-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.pfe-table th,
+.pfe-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.pfe-table th {
+  background: var(--bg-soft);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pfe-table tr:hover td {
+  background: rgba(59, 130, 246, 0.06);
+}
+
+.pfe-table a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pfe-table a:hover {
+  text-decoration: underline;
+}
+
+.pfe-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.pfe-badge.high {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border: 1px solid var(--danger-border);
+}
+.pfe-badge.medium {
+  background: rgba(234, 179, 8, 0.15);
+  color: #fde68a;
+  border: 1px solid rgba(234, 179, 8, 0.3);
+}
+.pfe-badge.low {
+  background: var(--success-bg);
+  color: var(--success-text);
+  border: 1px solid var(--success-border);
+}
+
+.pfe-error {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-text);
+  padding: 12px 16px;
+  border-radius: 14px;
+}
+
+.pfe-hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.pfe-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Bande répartition tiers */
+.pfe-tier-strip {
+  display: flex;
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 10px 0 4px;
+  border: 1px solid var(--border);
+}
+
+.pfe-tier-strip-seg {
+  min-width: 2px;
+  transition: filter 0.2s ease;
+}
+
+.pfe-tier-strip-seg:hover {
+  filter: brightness(1.12);
+}
+
+.pfe-tier-strip-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-top: 8px;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.pfe-tier-strip-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pfe-tier-strip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* Donut : total au centre */
+.pfe-donut-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.pfe-donut-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -52%);
+  text-align: center;
+  pointer-events: none;
+  line-height: 1.15;
+}
+
+.pfe-donut-center-value {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.pfe-donut-center-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.pfe-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.pfe-skeleton-block {
+  height: 88px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, var(--bg-soft) 25%, rgba(59, 130, 246, 0.08) 50%, var(--bg-soft) 75%);
+  background-size: 200% 100%;
+  animation: pfe-shimmer 1.2s ease-in-out infinite;
+}
+
+.pfe-skeleton-chart {
+  height: 280px;
+  border-radius: 18px;
+  animation: pfe-shimmer 1.2s ease-in-out infinite;
+  background: linear-gradient(90deg, var(--panel) 25%, rgba(99, 102, 241, 0.06) 50%, var(--panel) 75%);
+  background-size: 200% 100%;
+}
+
+@keyframes pfe-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.pfe-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.pfe-toolbar h3 {
+  margin: 0;
+}
+
+.pfe-table-wrap {
+  max-height: min(520px, 70vh);
+}
+
+.pfe-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  box-shadow: 0 1px 0 var(--border);
+}
+
+.pfe-th-sort {
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.pfe-th-sort:hover {
+  color: var(--text);
+}
+
+.pfe-th-sort-pill {
+  opacity: 0.55;
+  font-size: 0.65rem;
+  margin-left: 4px;
+}
+
+.pfe-risk-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pfe-risk-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.pfe-score-bar-cell {
+  min-width: 108px;
+}
+
+.pfe-score-bar-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.pfe-score-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0284c7, #d97706, #dc2626);
+  transition: width 0.35s ease;
+}
+
+.pfe-secondary-btn {
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.pfe-secondary-btn:hover:not(:disabled) {
+  border-color: rgba(99, 102, 241, 0.35);
+  background: rgba(99, 102, 241, 0.08);
+}
+
+.pfe-secondary-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

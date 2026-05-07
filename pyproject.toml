@@ -1,0 +1,10 @@
+[project]
+name = "pfee-remote-platform"
+version = "0.1.0"
+description = "Plateforme PFEE + ML (notebook, merged dataset, n8n, React)"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["src/backend"]
+testpaths = ["tests"]

@@ -81,6 +81,11 @@ dmypy.json
 *.db
 *.sqlite3
 
+# ML / exports générés (reproductibles après notebook ou run_batch)
+**/artifacts.joblib
+**/predictions.csv
+**/predictions_high.csv
+
 # ===== GENERAL =====
 *.bak
 *.tmp

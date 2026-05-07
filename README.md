@@ -1,16 +1,48 @@
-# React + Vite
+# PFEE remote — plateforme + ML / agents / n8n
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Dépôt fusionné : **backend FastAPI PFEE** (PostgreSQL métier, Oracle, auth) + **couche churn** (SQLite, notebook, agents LangGraph) + **front React** (Vite).
 
-Currently, two official plugins are available:
+Ce dépôt est **autonome** pour un clone Git : données ML, notebook, workflow n8n et dictionnaire sont inclus ; seuls `src/backend/.env` et `src/frontend/.env` restent à créer à partir des `.env.example` (non versionnés).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Fichiers présents pour le ML / automatisation
 
-## React Compiler
+| Élément | Emplacement |
+|--------|-------------|
+| Dataset fusionné | `merged_dataset_inner.csv` (racine) |
+| Dictionnaire colonnes | `data/DATA_DICTIONARY.txt` |
+| Export notebook (exemple) | `data/clients_segmented.csv` |
+| Notebook | `notebooks/ml_clustering.ipynb` |
+| Workflow n8n | `n8n/workflow_daily_email.json` + `n8n/README.md` |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Tests unitaires (optionnel) : à la racine, avec dépendances installées depuis `src/backend/requirements.txt` :
 
-## Expanding the ESLint configuration
+```powershell
+cd <racine-du-depot>
+pytest -q
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Chaîne ML (identique au monolithe `zeinebMLfinal`)
+
+| Étape | Fichier / action |
+|--------|------------------|
+| Dataset fusionné | `merged_dataset_inner.csv` à la **racine** de ce dépôt |
+| Notebook | `notebooks/ml_clustering.ipynb` — exécuter jusqu’à la **section 12** |
+| Export | `data/clients_segmented.csv` (créé par le notebook) |
+| Import BDD churn | `cd src/backend` puis `python scripts/import_segmented.py` |
+| API | Même serveur que PFEE : préfixe `CHURN_API_PREFIX` (défaut `/api/v1`) |
+| Front | Menu « Résultats du machine learning » → `/app/pfe` |
+
+Pipeline optionnel **sans** notebook : `python scripts/run_batch.py --fit` utilise par défaut **`merged_dataset_inner.csv`** à la racine du dépôt (`DATA_CSV_PATH` dans `.env` si tu veux un autre fichier).
+
+## Démarrage rapide
+
+- Backend : `src/backend` — voir `src/backend/.env.example` et `COMMENT_TESTER.txt`.
+- Front : `src/frontend` — `VITE_API_BASE_URL` et `VITE_PFE_API_URL` = URL du FastAPI (ex. `http://127.0.0.1:8000`).
+
+## n8n
+
+Importer `n8n/workflow_daily_email.json` et définir `PFE_API_URL`, `PFE_DASHBOARD_URL`, `PFE_REPORT_EMAIL` (détails : `n8n/README.md`).
+
+---
+
+Le template Vite d’origine a été remplacé par cette fiche projet ; la config ESLint/React reste dans `src/frontend`.

@@ -1,10 +1,14 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, Depends, HTTPException, status, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
 from sqlalchemy import text
+from app.api.churn import router as churn_router
 from app.api.reports import router as reports_router
 from app.api.oracle import router as oracle_router
+from app.core.config import settings
 
 
 from app.core.database import get_db
@@ -73,7 +77,15 @@ from app.services.auth_service import (
 )
 
 
-app = FastAPI(title="TT Internal Platform API")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    from app.db_churn import init_db as init_churn_db
+
+    init_churn_db()
+    yield
+
+
+app = FastAPI(title="TT Internal Platform API", lifespan=lifespan)
 
 security = HTTPBearer()
 
@@ -131,6 +143,8 @@ app.add_middleware(
         "http://127.0.0.1:5179",
         "http://localhost:5180",
         "http://127.0.0.1:5180",
+        "http://localhost:8501",
+        "http://127.0.0.1:8501",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -138,6 +152,7 @@ app.add_middleware(
 )
 app.include_router(reports_router)
 app.include_router(oracle_router)
+app.include_router(churn_router, prefix=settings.CHURN_API_PREFIX)
 
 @app.get("/")
 def root():

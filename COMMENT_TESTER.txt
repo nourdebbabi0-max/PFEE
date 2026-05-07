@@ -1,0 +1,37 @@
+Tester le projet fusionné (_pfee_remote), pas tt-login-main
+============================================================
+
+BACKEND (terminal 1)
+  cd ...\_pfee_remote\src\backend
+  Copier .env.example vers .env et renseigner : DATABASE_URL, SECRET_KEY, SMTP_*, ORACLE_*.
+  (Tu peux reprendre ton PostgreSQL local type tt_dev sur le port 5433 si c'est le même Docker.)
+
+  python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+
+FRONTEND (terminal 2)
+  cd ...\_pfee_remote\src\frontend
+  Verifier .env :
+    VITE_API_BASE_URL=http://127.0.0.1:8000
+    VITE_PFE_API_URL=http://127.0.0.1:8000
+  (Meme port que uvicorn.)
+
+  npm install
+  npm run dev
+
+  Ouvrir http://127.0.0.1:5173 (HTTP, pas HTTPS).
+
+Compte de test (apres Postgres OK) :
+  $env:SEED_DEV_USER="1"; python scripts\seed_dev_test_user.py
+  -> dev.pfe@example.com / DevPfeTest@2026!
+
+Chaine ML (meme logique que zeinebMLfinal, fichiers sous _pfee_remote) :
+  - Donnees : merged_dataset_inner.csv a la racine ; export notebook -> data\clients_segmented.csv
+  - Notebook : notebooks\ml_clustering.ipynb (section 12 genere data\clients_segmented.csv)
+  - Import SQLite churn (depuis src\backend) :
+      python scripts\import_segmented.py
+  - Option run_batch sans notebook : python scripts\run_batch.py --fit
+    (donnees par defaut : merged_dataset_inner.csv a la racine du depot)
+
+n8n :
+  - Importer n8n\workflow_daily_email.json ; variables PFE_API_URL, PFE_DASHBOARD_URL, PFE_REPORT_EMAIL
+  - Voir n8n\README.md

@@ -1,0 +1,14 @@
+Dictionnaire de variables (télécom / comportement crédit)
+=========================================================
+MSISDN                      Identifiant client (donnée personnelle)
+AVG_CREDIT_AMOUNT           Montant moyen de crédit
+AVG_CREDIT_FEE              Frais moyens associés au crédit
+AVG_REIMBURSED_AMOUNT       Montant moyen remboursé
+AVG_FEE_REIMBURSED          Frais remboursés (moyenne)
+AVG_REIMBURSE_RATIO         Ratio de remboursement (0–1)
+AVG_DAYS_SINCE_CREDIT       Ancienneté / délai depuis dernier crédit (jours)
+TOTAL_OUTSTANDING_AMOUNT    Encours principal total
+TOTAL_OUTSTANDING_FEE       Encours frais total
+NB_SOS                      Nombre de demandes SOS / urgences
+
+Note PFE : absence de label churn réel — le score final est un proxy (règles + clusters + anomalies).

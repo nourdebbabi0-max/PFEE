@@ -1,0 +1,105 @@
+{
+  "name": "PFE Churn — rapport quotidien 08h30",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "30 8 * * *"
+            }
+          ]
+        }
+      },
+      "id": "cron1",
+      "name": "Schedule0830",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{$env.PFE_API_URL}}/api/v1/metrics/summary",
+        "options": {}
+      },
+      "id": "http_metrics",
+      "name": "HTTP_MetricsSummary",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "dash",
+              "name": "dashboard_url",
+              "value": "={{$env.PFE_DASHBOARD_URL}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set1",
+      "name": "Set_DashboardURL",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [780, 300]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{$env.PFE_REPORT_EMAIL}}",
+        "subject": "=PFE Churn — rapport {{$json.date}}",
+        "emailType": "html",
+        "message": "=<p>Bonjour,</p><ul><li>Clients à risque (medium+high) : <b>{{$json.at_risk_count}}</b></li><li>Messages enregistrés (jour) : <b>{{$json.messages_sent}}</b></li><li>Anomalies : <b>{{$json.anomaly_count}}</b></li><li>Lien dashboard : <a href=\"{{$json.dashboard_url}}\">ouvrir</a></li></ul>"
+      },
+      "id": "email",
+      "name": "Send_Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [1040, 300]
+    }
+  ],
+  "connections": {
+    "Schedule0830": {
+      "main": [
+        [
+          {
+            "node": "HTTP_MetricsSummary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP_MetricsSummary": {
+      "main": [
+        [
+          {
+            "node": "Set_DashboardURL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set_DashboardURL": {
+      "main": [
+        [
+          {
+            "node": "Send_Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "Africa/Tunis"
+  }
+}

@@ -151,7 +151,7 @@ export default function LoginPage() {
     try {
       await login(form);
     } catch (err) {
-      setError(extractApiError(err?.data));
+      setError(extractApiError(err));
     }
   }
 

@@ -4,6 +4,10 @@ const commercialMenu = [
     path: "/app/powerbi/home"
   },
   {
+    label: "Résultats du machine learning",
+    path: "/app/pfe"
+  },
+  {
     label: "Voir le suivi des avances",
     path: "/app/powerbi/avances"
   },
@@ -39,6 +43,10 @@ const commercialMenu = [
 
 const analyseMenu = [
   {
+    label: "Résultats du machine learning",
+    path: "/app/pfe"
+  },
+  {
     label: "Voir les rapports finaux",
     path: "/app/analyse/rapports-finaux"
   }
@@ -48,6 +56,10 @@ const adminMenu = [
   {
     label: "Gérer les utilisateurs",
     path: "/app/admin/utilisateurs"
+  },
+  {
+    label: "Résultats du machine learning",
+    path: "/app/pfe"
   },
   {
     label: "Home dashboard",

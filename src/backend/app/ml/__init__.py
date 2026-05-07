@@ -1,0 +1,15 @@
+"""Pipeline ML batch (churn-like sans label)."""
+
+FEATURE_COLUMNS = [
+    "AVG_CREDIT_AMOUNT",
+    "AVG_CREDIT_FEE",
+    "AVG_REIMBURSED_AMOUNT",
+    "AVG_FEE_REIMBURSED",
+    "AVG_REIMBURSE_RATIO",
+    "AVG_DAYS_SINCE_CREDIT",
+    "TOTAL_OUTSTANDING_AMOUNT",
+    "TOTAL_OUTSTANDING_FEE",
+    "NB_SOS",
+]
+
+ID_COLUMN = "MSISDN"

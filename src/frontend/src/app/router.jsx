@@ -33,6 +33,15 @@ const AnalyseRapportsFinauxPage = lazy(() =>
   import("../dashboard/analyserapportsfinauxpage.jsx")
 );
 const AdminUsersPage = lazy(() => import("../dashboard/adminuserspage.jsx"));
+const PfeRisquePage = lazy(() => import("../dashboard/pferisquepage.jsx"));
+const PfeClientPage = lazy(() => import("../dashboard/pfeclientpage.jsx"));
+
+const PFE_DEPARTMENTS = [
+  "Commercial",
+  "Administration",
+  "Analyse Operationnel",
+  "Analyse Opérationnel",
+];
 
 function PageLoader() {
   return (
@@ -228,6 +237,23 @@ export default function Router() {
               <AnalyseOrAdmin>
                 <AnalyseRapportsFinauxPage />
               </AnalyseOrAdmin>
+            }
+          />
+
+          <Route
+            path="pfe"
+            element={
+              <DepartmentRoute allowed={PFE_DEPARTMENTS}>
+                <PfeRisquePage />
+              </DepartmentRoute>
+            }
+          />
+          <Route
+            path="pfe/client/:msisdn"
+            element={
+              <DepartmentRoute allowed={PFE_DEPARTMENTS}>
+                <PfeClientPage />
+              </DepartmentRoute>
             }
           />
         </Route>

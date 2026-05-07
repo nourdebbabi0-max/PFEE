@@ -1,7 +1,19 @@
-from pydantic_settings import BaseSettings
+from pathlib import Path
+
+from dotenv import load_dotenv
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+# Forcer le .env du backend (évite user=test:5432 hérité du shell / CI au lieu du .env local).
+_BACKEND_ROOT = Path(__file__).resolve().parent.parent.parent
+load_dotenv(_BACKEND_ROOT / ".env", override=True)
 
 
 class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=str(_BACKEND_ROOT / ".env"),
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
     DATABASE_URL: str
     SECRET_KEY: str
     ALGORITHM: str = "HS256"
@@ -26,9 +38,17 @@ class Settings(BaseSettings):
     ORACLE_PASSWORD: str
     ORACLE_CONNECT_STRING: str
 
-    class Config:
-        env_file = ".env"
-        extra = "ignore"
+    # Couche ML churn (SQLite séparée de la DB métier PostgreSQL)
+    CHURN_DATABASE_URL: str = "sqlite:///./data/churn.db"
+    CHURN_API_PREFIX: str = "/api/v1"
+    CHURN_DASHBOARD_URL: str = "http://localhost:8501"
+    CHURN_API_KEY: str = ""
+    OPENAI_API_KEY: str = ""
+    OPENAI_MODEL: str = "gpt-4o-mini"
+    RANDOM_STATE: int = 42
+    # Dataset fusionné (notebook + run_batch) à la racine du dépôt _pfee_remote
+    DATA_CSV_PATH: str = "merged_dataset_inner.csv"
+    NOTEBOOK_SEGMENTED_CSV: str = "data/clients_segmented.csv"
 
 
 settings = Settings()
