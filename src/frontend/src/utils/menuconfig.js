@@ -1,106 +1,94 @@
-const commercialMenu = [
+﻿const commercialMenu = [
   {
-    label: "Home dashboard",
-    path: "/app/powerbi/home"
+    label: "Home",
+    path: "/app/powerbi/home",
   },
   {
-    label: "Résultats du machine learning",
-    path: "/app/pfe"
+    label: "Consulter les avances",
+    path: "/app/powerbi/avances",
   },
   {
-    label: "Voir le suivi des avances",
-    path: "/app/powerbi/avances"
+    label: "Consulter le suivi par heure des avances",
+    path: "/app/powerbi/avances-heure",
   },
   {
-    label: "Suivi par heure ADV",
-    path: "/app/powerbi/avances-heure"
+    label: "Consulter le suivi des remboursements",
+    path: "/app/powerbi/remboursement",
   },
   {
-    label: "Voir le suivi des remboursements",
-    path: "/app/powerbi/remboursement"
+    label: "Consulter le suivi par heure des remboursements",
+    path: "/app/powerbi/remboursement-heure",
   },
   {
-    label: "Suivi par heure REV",
-    path: "/app/powerbi/remboursement-heure"
-  },
-  {
-    label: "Voir les services",
-    path: "/app/powerbi/service"
+    label: "Consulter les services",
+    path: "/app/powerbi/service",
   },
   {
     label: "Aide à la décision",
-    path: "/app/powerbi/aide-decision"
+    path: "/app/powerbi/aide-decision",
   },
   {
     label: "Voir l’évolution du parc SOS et DATA",
-    path: "/app/commercial/parc-sos-data"
+    path: "/app/commercial/parc-sos-data",
   },
   {
-    label: "Voir le suivi des bad debts",
-    path: "/app/commercial/bad-debts"
-  }
+    label: "Consulter les résultats du machine learning",
+    path: "/app/pfe",
+  },
 ];
 
 const analyseMenu = [
   {
-    label: "Résultats du machine learning",
-    path: "/app/pfe"
+    label: "Consulter les rapports finaux",
+    path: "/app/analyse/rapports-finaux",
   },
-  {
-    label: "Voir les rapports finaux",
-    path: "/app/analyse/rapports-finaux"
-  }
 ];
 
 const adminMenu = [
   {
     label: "Gérer les utilisateurs",
-    path: "/app/admin/utilisateurs"
+    path: "/app/admin/utilisateurs",
   },
   {
-    label: "Résultats du machine learning",
-    path: "/app/pfe"
+    label: "Home",
+    path: "/app/powerbi/home",
   },
   {
-    label: "Home dashboard",
-    path: "/app/powerbi/home"
+    label: "Consulter les avances",
+    path: "/app/powerbi/avances",
   },
   {
-    label: "Voir le suivi des avances",
-    path: "/app/powerbi/avances"
+    label: "Consulter le suivi par heure des avances",
+    path: "/app/powerbi/avances-heure",
   },
   {
-    label: "Suivi par heure ADV",
-    path: "/app/powerbi/avances-heure"
+    label: "Consulter le suivi des remboursements",
+    path: "/app/powerbi/remboursement",
   },
   {
-    label: "Voir le suivi des remboursements",
-    path: "/app/powerbi/remboursement"
+    label: "Consulter le suivi par heure des remboursements",
+    path: "/app/powerbi/remboursement-heure",
   },
   {
-    label: "Suivi par heure REV",
-    path: "/app/powerbi/remboursement-heure"
-  },
-  {
-    label: "Voir les services",
-    path: "/app/powerbi/service"
+    label: "Consulter les services",
+    path: "/app/powerbi/service",
   },
   {
     label: "Aide à la décision",
-    path: "/app/powerbi/aide-decision"
+    path: "/app/powerbi/aide-decision",
   },
   {
     label: "Voir l’évolution du parc SOS et DATA",
-    path: "/app/commercial/parc-sos-data"
+    path: "/app/commercial/parc-sos-data",
   },
   {
-    label: "Voir le suivi des bad debts",
-    path: "/app/commercial/bad-debts"
+    label: "Consulter les rapports finaux",
+    path: "/app/analyse/rapports-finaux",
   },
   {
-    label: "Voir les rapports finaux",
-    path: "/app/analyse/rapports-finaux"
-  }
+    label: "Consulter les résultats du machine learning",
+    path: "/app/pfe",
+  },
 ];
 
 export function getMenuByDepartment(departement) {

@@ -1,0 +1,96 @@
+{
+  "name": "PFE — digest clients à risque (alerte équipe)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * *"
+            }
+          ]
+        }
+      },
+      "id": "cron_atrisk",
+      "name": "Schedule0900",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 320]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{$env.PFE_API_URL}}/api/v1/clients/at-risk?tier={{$env.PFE_AT_RISK_TIER || 'high'}}&page_size={{$env.PFE_AT_RISK_PAGE_SIZE || '150'}}&page=1",
+        "options": {}
+      },
+      "id": "http_atrisk",
+      "name": "HTTP_ClientsAtRisk",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 320]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const data = $input.first().json;\nconst items = Array.isArray(data.items) ? data.items : [];\nconst total = typeof data.total === 'number' ? data.total : items.length;\nconst tier = $env.PFE_AT_RISK_TIER || 'high';\nconst esc = (v) => {\n  if (v == null || v === '') return '';\n  return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\n};\nconst rows = items\n  .map(\n    (i) =>\n      `<tr><td>${esc(i.msisdn)}</td><td>${esc(i.risk_tier)}</td><td>${esc(i.final_risk_score)}</td><td>${esc(i.risk_label)}</td><td>${esc(i.cluster_name)}</td><td>${i.is_anomaly ? 'oui' : 'non'}</td></tr>`,\n  )\n  .join('');\nconst html =\n  `<p><strong>Alerte PFE - clients a risque (tier ${esc(tier)})</strong></p>` +\n  `<p>Total en base pour ce filtre : <strong>${total}</strong> - lignes dans cet e-mail : <strong>${items.length}</strong></p>` +\n  '<table border=\"1\" cellpadding=\"6\" cellspacing=\"0\"><thead><tr><th>MSISDN</th><th>Tier</th><th>Score</th><th>Libelle risque</th><th>Segment</th><th>Anomalie</th></tr></thead><tbody>' +\n  (rows || '<tr><td colspan=\"6\">Aucun client pour ce tier.</td></tr>') +\n  '</tbody></table>' +\n  '<p><em>Rappel : message interne equipe. Tout envoi client (SMS / e-mail) doit passer par vos canaux approuves.</em></p>';\nreturn [{ json: { digest_html: html, item_count: items.length, total } }];"
+      },
+      "id": "code_digest",
+      "name": "Code_BuildHtmlDigest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [780, 320]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $env.PFE_AT_RISK_ALERT_EMAIL || $env.PFE_REPORT_EMAIL }}",
+        "subject": "=PFE — alerte clients à risque (tier {{ $env.PFE_AT_RISK_TIER || 'high' }}) — {{ $now.toFormat('yyyy-MM-dd') }}",
+        "emailType": "html",
+        "message": "={{ $json.digest_html }}"
+      },
+      "id": "email_alert",
+      "name": "Send_AlertEmail",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [1040, 320]
+    }
+  ],
+  "connections": {
+    "Schedule0900": {
+      "main": [
+        [
+          {
+            "node": "HTTP_ClientsAtRisk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP_ClientsAtRisk": {
+      "main": [
+        [
+          {
+            "node": "Code_BuildHtmlDigest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code_BuildHtmlDigest": {
+      "main": [
+        [
+          {
+            "node": "Send_AlertEmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "Africa/Tunis"
+  }
+}

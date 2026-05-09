@@ -1,3 +1,5 @@
+import datetime
+import decimal
 import oracledb
 from app.core.config import settings
 
@@ -16,11 +18,33 @@ def get_oracle_connection():
     )
 
 
+def serialize_value(value):
+    if isinstance(value, (datetime.date, datetime.datetime)):
+        return value.isoformat()
+
+    if isinstance(value, decimal.Decimal):
+        return float(value)
+
+    if isinstance(value, oracledb.LOB):
+        return value.read()
+
+    return value
+
+
+def _qualified_table(table_name: str) -> str:
+    schema = (settings.ORACLE_TABLE_SCHEMA or "").strip()
+    if schema:
+        return f"{schema.upper()}.{table_name}"
+    return table_name
+
+
 def fetch_oracle_table(table_name: str, limit: int = 100):
     table_name = table_name.upper()
 
     if table_name not in ALLOWED_TABLES:
         raise ValueError("Table Oracle non autorisée.")
+
+    from_clause = _qualified_table(table_name)
 
     connection = None
     cursor = None
@@ -31,8 +55,8 @@ def fetch_oracle_table(table_name: str, limit: int = 100):
 
         query = f"""
             SELECT *
-            FROM {table_name}
-            FETCH FIRST :limit ROWS ONLY
+            FROM {from_clause}
+            WHERE ROWNUM <= :limit
         """
 
         cursor.execute(query, {"limit": limit})
@@ -41,12 +65,20 @@ def fetch_oracle_table(table_name: str, limit: int = 100):
         rows = []
 
         for row in cursor.fetchall():
-            rows.append(dict(zip(columns, row)))
+            clean_row = [
+                serialize_value(value)
+                for value in row
+            ]
+            rows.append(dict(zip(columns, clean_row)))
 
         return {
             "table": table_name,
             "rows": rows,
         }
+
+    except Exception as e:
+        print("ERREUR ORACLE =", repr(e))
+        raise
 
     finally:
         if cursor:

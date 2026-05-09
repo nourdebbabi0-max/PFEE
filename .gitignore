@@ -86,6 +86,9 @@ dmypy.json
 **/predictions.csv
 **/predictions_high.csv
 
+# n8n Docker secrets locaux
+n8n/stack.env
+
 # ===== GENERAL =====
 *.bak
 *.tmp

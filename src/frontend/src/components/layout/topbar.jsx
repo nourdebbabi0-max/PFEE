@@ -5,21 +5,21 @@ function getPageTitle(pathname) {
   const map = {
     "/app": "Accueil",
 
-    "/app/powerbi/home": "Home dashboard",
-    "/app/powerbi/avances": "Suivi des avances",
-    "/app/powerbi/avances-heure": "Suivi par heure ADV",
-    "/app/powerbi/remboursement": "Suivi des remboursements",
-    "/app/powerbi/remboursement-heure": "Suivi par heure REV",
-    "/app/powerbi/service": "Suivi des services",
+    "/app/powerbi/home": "Home",
+    "/app/powerbi/avances": "Consulter les avances",
+    "/app/powerbi/avances-heure": "Consulter le suivi par heure des avances",
+    "/app/powerbi/remboursement": "Consulter le suivi des remboursements",
+    "/app/powerbi/remboursement-heure": "Consulter le suivi par heure des remboursements",
+    "/app/powerbi/service": "Consulter les services",
     "/app/powerbi/aide-decision": "Aide à la décision",
 
     "/app/commercial/parc-sos-data": "Parc SOS DATA",
-    "/app/commercial/bad-debts": "Bad Debts",
 
     "/app/analyse/elt": "ELT",
-    "/app/analyse/rapports-finaux": "Rapports finaux",
+    "/app/analyse/rapports-finaux": "Consulter les rapports finaux",
 
-    "/app/admin/utilisateurs": "Gestion des utilisateurs"
+    "/app/admin/utilisateurs": "Gestion des utilisateurs",
+    "/app/pfe": "Consulter les résultats du machine learning",
   };
 
   return map[pathname] || "Dashboard";

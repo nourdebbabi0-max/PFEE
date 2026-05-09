@@ -24,24 +24,19 @@ export default function HomePage() {
             <p>Consulter, filtrer, rechercher et administrer les comptes.</p>
           </Link>
 
-          <Link to="/app/commercial/avances" className="admin-shortcut-card">
-            <h3>Suivi des avances</h3>
-            <p>Accéder au module de suivi des avances.</p>
+          <Link to="/app/powerbi/avances" className="admin-shortcut-card">
+            <h3>Consulter les avances</h3>
+            <p>Accéder au module des avances.</p>
           </Link>
 
-          <Link to="/app/commercial/remboursement" className="admin-shortcut-card">
-            <h3>Suivi des remboursements</h3>
-            <p>Accéder au module de remboursement.</p>
+          <Link to="/app/powerbi/remboursement" className="admin-shortcut-card">
+            <h3>Consulter le suivi des remboursements</h3>
+            <p>Accéder au module des remboursements.</p>
           </Link>
 
-          <Link to="/app/commercial/service" className="admin-shortcut-card">
-            <h3>Évolution des services</h3>
+          <Link to="/app/powerbi/service" className="admin-shortcut-card">
+            <h3>Consulter les services</h3>
             <p>Consulter les indicateurs liés aux services.</p>
-          </Link>
-
-          <Link to="/app/commercial/bad-debts" className="admin-shortcut-card">
-            <h3>Suivi des bad debts</h3>
-            <p>Visualiser les créances et dossiers sensibles.</p>
           </Link>
 
           <Link to="/app/commercial/parc-sos-data" className="admin-shortcut-card">
@@ -50,7 +45,7 @@ export default function HomePage() {
           </Link>
 
           <Link to="/app/analyse/rapports-finaux" className="admin-shortcut-card">
-            <h3>Rapports finaux</h3>
+            <h3>Consulter les rapports finaux</h3>
             <p>Accéder aux rapports consolidés.</p>
           </Link>
         </section>

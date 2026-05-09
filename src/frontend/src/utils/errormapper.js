@@ -6,7 +6,7 @@ export function extractApiError(error) {
   // Erreur réseau / navigateur
   if (error instanceof Error && error.message) {
     if (/failed to fetch|networkerror|load failed|network request failed/i.test(error.message)) {
-      return "Impossible de joindre l’API. Vérifie que le backend tourne et que VITE_API_BASE_URL dans .env correspond au port uvicorn (ex. http://127.0.0.1:8000).";
+      return "Impossible de joindre l’API. Vérifie que le backend tourne et que VITE_API_BASE_URL dans .env correspond au port uvicorn (ex. http://127.0.0.1:8010).";
     }
     return error.message;
   }

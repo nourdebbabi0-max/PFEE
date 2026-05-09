@@ -1,0 +1,114 @@
+{
+  "name": "PFE — WhatsApp clients a risque (Meta Cloud API)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 10 * * *"
+            }
+          ]
+        }
+      },
+      "id": "cron_wa",
+      "name": "Schedule1000",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{$env.PFE_API_URL}}/api/v1/clients/at-risk?tier={{$env.PFE_AT_RISK_TIER || 'high'}}&page_size={{$env.PFE_AT_RISK_PAGE_SIZE || '50'}}&page=1",
+        "options": {}
+      },
+      "id": "http_list",
+      "name": "HTTP_ClientsAtRisk",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const data = $input.first().json;\nconst raw = Array.isArray(data.items) ? data.items : [];\nconst max = Math.min(\n  parseInt(String($env.PFE_WHATSAPP_MAX_PER_RUN || '50'), 10) || 50,\n  raw.length,\n);\nconst tpl = $env.WHATSAPP_TEMPLATE_NAME || 'hello_world';\nconst lang = $env.WHATSAPP_TEMPLATE_LANG || 'fr';\nconst components = [];\nconst bodyParams = $env.WHATSAPP_TEMPLATE_BODY_PARAMS;\nif (bodyParams) {\n  const parts = bodyParams.split('|');\n  const ps = parts.map((text) => ({ type: 'text', text: String(text).trim() }));\n  if (ps.length) components.push({ type: 'body', parameters: ps });\n}\nconst out = [];\nfor (let i = 0; i < max; i++) {\n  const row = raw[i];\n  const msisdn = String(row.msisdn || '').replace(/\\D/g, '');\n  if (!msisdn) continue;\n  const template = { name: tpl, language: { code: lang } };\n  if (components.length) template.components = components;\n  const wa_payload = {\n    messaging_product: 'whatsapp',\n    to: msisdn,\n    type: 'template',\n    template,\n  };\n  out.push({ json: { msisdn: row.msisdn, wa_to: msisdn, risk_tier: row.risk_tier, wa_payload } });\n}\nreturn out;"
+      },
+      "id": "code_items",
+      "name": "Code_OneItemPerClient",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{$env.WHATSAPP_GRAPH_VERSION || 'v21.0'}}/{{$env.WHATSAPP_PHONE_NUMBER_ID}}/messages",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.WHATSAPP_CLOUD_API_TOKEN}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.wa_payload) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "http_meta_wa",
+      "name": "HTTP_MetaWhatsAppSend",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [960, 300]
+    }
+  ],
+  "connections": {
+    "Schedule1000": {
+      "main": [
+        [
+          {
+            "node": "HTTP_ClientsAtRisk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP_ClientsAtRisk": {
+      "main": [
+        [
+          {
+            "node": "Code_OneItemPerClient",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code_OneItemPerClient": {
+      "main": [
+        [
+          {
+            "node": "HTTP_MetaWhatsAppSend",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "Africa/Tunis"
+  }
+}

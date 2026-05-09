@@ -240,7 +240,7 @@ export default function PfeRisquePage() {
     <div className="pfe-page content-grid">
       <section className="card dashboard-card pfe-hero" style={{ width: "100%" }}>
         <p className="pfe-hero-eyebrow">Machine learning · scoring &amp; segmentation</p>
-        <h2 className="pfe-hero-title">Résultats du machine learning</h2>
+        <h2 className="pfe-hero-title">Consulter les résultats du machine learning</h2>
         <p className="pfe-hint pfe-hero-lead">
           Synthèse des scores (<code>clients_segmented</code> → base churn SQLite) exposée par le même backend FastAPI
           que l’authentification. Assurez-vous que <code>VITE_PFE_API_URL</code> pointe vers ce serveur (ex.{" "}

@@ -37,6 +37,9 @@ class Settings(BaseSettings):
     ORACLE_USER: str
     ORACLE_PASSWORD: str
     ORACLE_CONNECT_STRING: str
+    # Si les tables ELT sont dans un autre schéma que l'utilisateur de connexion :
+    # ex. ORACLE_TABLE_SCHEMA=RAPRD → SELECT ... FROM RAPRD.ARCHIVE_ADV_TMP
+    ORACLE_TABLE_SCHEMA: str = ""
 
     # Couche ML churn (SQLite séparée de la DB métier PostgreSQL)
     CHURN_DATABASE_URL: str = "sqlite:///./data/churn.db"

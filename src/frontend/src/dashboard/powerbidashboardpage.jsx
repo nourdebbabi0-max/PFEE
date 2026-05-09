@@ -6,32 +6,32 @@ import {
 
 const PAGE_META = {
   home: {
-    title: "Home dashboard",
+    title: "Home",
     description: "Accueil du dashboard Power BI.",
     pageName: POWERBI_PAGE_NAMES.home
   },
   avances: {
-    title: "Suivi des avances",
+    title: "Consulter les avances",
     description: "Dashboard des avances.",
     pageName: POWERBI_PAGE_NAMES.avances
   },
   avancesHeure: {
-    title: "Suivi par heure ADV",
+    title: "Consulter le suivi par heure des avances",
     description: "Analyse horaire des avances.",
     pageName: POWERBI_PAGE_NAMES.avancesHeure
   },
   remboursement: {
-    title: "Suivi des remboursements",
+    title: "Consulter le suivi des remboursements",
     description: "Dashboard des remboursements.",
     pageName: POWERBI_PAGE_NAMES.remboursement
   },
   remboursementHeure: {
-    title: "Suivi par heure REV",
+    title: "Consulter le suivi par heure des remboursements",
     description: "Analyse horaire des remboursements.",
     pageName: POWERBI_PAGE_NAMES.remboursementHeure
   },
   service: {
-    title: "Suivi des services",
+    title: "Consulter les services",
     description: "Dashboard des services.",
     pageName: POWERBI_PAGE_NAMES.service
   },
@@ -48,17 +48,6 @@ export default function PowerBIDashboardPage({ pageKey }) {
 
   return (
     <div className="powerbi-page">
-      <div className="card dashboard-card powerbi-page-header">
-        <div>
-          <h2>{page.title}</h2>
-          <p>{page.description}</p>
-        </div>
-
-        <div className="powerbi-help-box">
-          Les visualisations sont affichées depuis Power BI Service.
-        </div>
-      </div>
-
       <PowerBIFrame title={page.title} src={iframeUrl} />
     </div>
   );

@@ -25,9 +25,6 @@ const PowerBIDashboardPage = lazy(() => import("../dashboard/powerbidashboardpag
 const CommercialParcSosDataPage = lazy(() =>
   import("../dashboard/commercialparcsosdatapage.jsx")
 );
-const CommercialBadDebtsPage = lazy(() =>
-  import("../dashboard/commercialbaddebtspage.jsx")
-);
 const AnalyseEltPage = lazy(() => import("../dashboard/analyseeltpage.jsx"));
 const AnalyseRapportsFinauxPage = lazy(() =>
   import("../dashboard/analyserapportsfinauxpage.jsx")
@@ -53,7 +50,7 @@ function PageLoader() {
         background: "#061633",
         color: "white",
         fontSize: "20px",
-        fontWeight: 700
+        fontWeight: 700,
       }}
     >
       Chargement...
@@ -83,7 +80,7 @@ function AnalyseOrAdmin({ children }) {
       allowed={[
         "Analyse Operationnel",
         "Analyse Opérationnel",
-        "Administration"
+        "Administration",
       ]}
     >
       {children}
@@ -212,15 +209,6 @@ export default function Router() {
             }
           />
 
-          <Route
-            path="commercial/bad-debts"
-            element={
-              <CommercialOrAdmin>
-                <CommercialBadDebtsPage />
-              </CommercialOrAdmin>
-            }
-          />
-
           {/* ANALYSE + ADMIN */}
           <Route
             path="analyse/elt"
@@ -248,6 +236,7 @@ export default function Router() {
               </DepartmentRoute>
             }
           />
+
           <Route
             path="pfe/client/:msisdn"
             element={

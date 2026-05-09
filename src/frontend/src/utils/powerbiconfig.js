@@ -1,7 +1,15 @@
 const POWERBI_BASE_URL =
   "https://app.powerbi.com/reportEmbed?reportId=5d256c49-6f29-4373-9e4d-5e79f7ce8f2f&autoAuth=true&ctid=604f1a96-cbe8-43f8-abbf-f8eaf5d85730";
 
-export const POWERBI_REPORT_URL = POWERBI_BASE_URL;
+const POWERBI_EMBED_OPTIONS = [
+  "filterPaneEnabled=false",
+  "navContentPaneEnabled=false",
+  "toolbarEnabled=false",
+  "pageView=fitToPage",
+  "pfeEmbedVersion=2"
+].join("&");
+
+export const POWERBI_REPORT_URL = `${POWERBI_BASE_URL}&${POWERBI_EMBED_OPTIONS}`;
 
 export const POWERBI_PAGE_NAMES = {
   home: "bc113abc10090200e7cc",
@@ -14,12 +22,11 @@ export const POWERBI_PAGE_NAMES = {
 };
 
 export function getPowerBiPageUrl(pageName) {
-  const baseUrl =
-    `${POWERBI_BASE_URL}&filterPaneEnabled=false&navContentPaneEnabled=false`;
+  const baseUrl = POWERBI_REPORT_URL;
 
   if (!pageName) {
     return baseUrl;
   }
 
-  return `${baseUrl}&pageName=${encodeURIComponent(pageName)}`;
+  return `${baseUrl}&pageName=${encodeURIComponent(pageName)}&pageReload=${encodeURIComponent(pageName)}`;
 }
